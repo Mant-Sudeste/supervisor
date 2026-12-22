@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Asistencia - Mantenimientos Sudeste</title>
+  <script>
+    // =========================================================================
+    // REEMPLAZA ESTA URL POR TU IMPLEMENTACIÓN ACTUAL DE GOOGLE APPS SCRIPT
+    // =========================================================================
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbzxTTJUqCg5iUe77H0uAh7DxIqj-V6LWZCFTHPatE94AYq-vWnJycugGeO4Qx1qTspo/exec";
+
+    try {
+      const destino = new URL(URL_APPS_SCRIPT);
+      const paramsActuales = new URLSearchParams(window.location.search);
+
+      // Transfiere el parámetro ?lugar=... (y cualquier otro parámetro del QR)
+      paramsActuales.forEach((valor, clave) => {
+        destino.searchParams.set(clave, valor);
+      });
+
+      // Redirección inmediata sin dejar el puente en el historial del navegador
+      window.location.replace(destino.toString());
+    } catch (e) {
+      document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById("mensaje").textContent = "Error de redirección. Contacte al administrador.";
+      });
+    }
+  </script>
+</head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #F2F7F9; color: #022F40; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;">
+  <div style="text-align: center; padding: 20px;">
+    <p id="mensaje" style="font-size: 16px; font-weight: 600;">Conectando con el sistema de asistencia...</p>
+  </div>
+</body>
+</html>
